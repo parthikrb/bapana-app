@@ -6,21 +6,22 @@ This is the v0 monorepo. Boring stack, single deployable, ship fast.
 
 ## Stack decision (v0)
 
-| Choice | Pick | Why |
-| --- | --- | --- |
-| Form factor | **Web** | Fastest to ship and to share. Mobile/native comes after we know what people actually want. |
-| Language | **TypeScript** | One language across UI + API + DB layer. Strict mode on. |
-| App | **Next.js 15 (App Router) + React 19** | One process serves UI and API routes. Zero-config Vercel deploy. |
-| Database | **Postgres** (Neon serverless) | Boring, transactional, scales. Free tier covers v0. Branching for previews. |
-| ORM | TBD (Drizzle leaning) — added when first persisted model lands | No ORM yet. Don't pre-pick before there's a schema to model. |
-| Package manager | **pnpm** | Faster installs, strict deps. |
-| Lint/format | **ESLint (next/typescript) + Prettier** | Default, opinionated, fast. |
-| Tests | **Vitest** | Fits TS, faster than Jest, used for unit + light integration. |
-| CI | **GitHub Actions** | Lint + typecheck + test + build on every PR. |
-| Deploy | **Vercel** | Zero-config Next.js, preview URLs per PR, edge for `/api/health`. |
-| Hosting one app | One repo, one app, one DB | Per founding-engineer principles. Split when pain forces it. |
+| Choice          | Pick                                                           | Why                                                                                        |
+| --------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Form factor     | **Web**                                                        | Fastest to ship and to share. Mobile/native comes after we know what people actually want. |
+| Language        | **TypeScript**                                                 | One language across UI + API + DB layer. Strict mode on.                                   |
+| App             | **Next.js 15 (App Router) + React 19**                         | One process serves UI and API routes. Zero-config Vercel deploy.                           |
+| Database        | **Postgres** (Neon serverless)                                 | Boring, transactional, scales. Free tier covers v0. Branching for previews.                |
+| ORM             | TBD (Drizzle leaning) — added when first persisted model lands | No ORM yet. Don't pre-pick before there's a schema to model.                               |
+| Package manager | **pnpm**                                                       | Faster installs, strict deps.                                                              |
+| Lint/format     | **ESLint (next/typescript) + Prettier**                        | Default, opinionated, fast.                                                                |
+| Tests           | **Vitest**                                                     | Fits TS, faster than Jest, used for unit + light integration.                              |
+| CI              | **GitHub Actions**                                             | Lint + typecheck + test + build on every PR.                                               |
+| Deploy          | **Vercel**                                                     | Zero-config Next.js, preview URLs per PR, edge for `/api/health`.                          |
+| Hosting one app | One repo, one app, one DB                                      | Per founding-engineer principles. Split when pain forces it.                               |
 
 Things explicitly **not** in v0:
+
 - No k8s, no microservices, no monorepo workspaces yet.
 - No mobile shell yet (we'll add Expo or React Native when web has product–market signal).
 - No custom auth — will use a managed provider when auth lands.
@@ -63,6 +64,7 @@ A red signal on any step blocks the merge.
 ## Deploy
 
 Vercel, connected to this GitHub repo:
+
 - `main` → production URL.
 - Every PR → automatic preview URL.
 
